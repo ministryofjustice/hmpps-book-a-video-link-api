@@ -72,6 +72,9 @@ generic-service:
       FEATURE_COURT_ONLY_PRISONS: "FEATURE_COURT_ONLY_PRISONS?"
     administration:
       ADMINISTRATION_EMAILS: "ADMINISTRATION_EMAILS"
+    digital-prison-reporting:
+      DPR_USER: "DPR_USER"
+      DPR_PASSWORD: "DPR_PASSWORD"
 
   allowlist:
     groups:

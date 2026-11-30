@@ -26,6 +26,9 @@ spring:
 
   flyway:
     locations: classpath:/migrations/common,classpath:/migrations/prod
+    placeholders:
+      dpr_user: ${DPR_USER}
+      dpr_password: ${DPR_PASSWORD}
 
   jackson:
     default-leniency: false
