@@ -55,6 +55,27 @@ values required.
 ```
 ./run-local.sh
 ```
+or 
+```
+./run-localstack.sh
+```
+
+When running locally and for integration tests, there are several default values provided for secrets that are 
+expected to be provided by the environment:
+
+```
+DB_NAME       : The database name
+DB_USER       : The database user
+DB_PASSWORD   : The database user's password
+DPR_USER      : The database username used by Digital Prison Reporting.
+DPR_PASSWORD  : The database password used by Digital Prison Reporting.
+```
+
+These are provided in the run-local.sh and run-localstack.sh scripts, or by application-test.yaml for integration tests.
+
+In real environments, these are provided from the k8s secrets `rds-postgresql-instance-output` and  `digital-prison-reporting`,
+and are automatically read and configured during the helm deployment and service start-up.
+
 
 ## Testing GOV Notify locally
 
