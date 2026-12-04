@@ -48,7 +48,7 @@ hmpps:
   sar:
     tests:
       attachments-expected: false
-      expected-flyway-schema-version: 2026.11.30.2
+      expected-flyway-schema-version: 2026.12.03.1
       expected-jpa-entity-schema:
         path: /sar/entity-schema.json
       expected-api-response:
