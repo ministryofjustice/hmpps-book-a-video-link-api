@@ -3,7 +3,7 @@ insert into probation_team (code, description, enabled, read_only, notes, create
 values
     ('ASHFSM', 'Ashford - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
     ('BRTNSM', 'Brighton - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
-    ('CNTBSM', 'CanterburySwale - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
+    ('CNTBSM', 'Canterbury Swale - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
     ('CRWLSM', 'Crawley - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
     ('ESTBSM', 'Eastbourne - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
     ('FLKSSM', 'Folkestone - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
@@ -16,7 +16,7 @@ values
     ('STAISM', 'Staines - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
     ('SITBSM', 'Sittingbourne - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
     ('THANSM', 'Thanet - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
-    ('TNBGSM', 'TunbridgeWells - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
+    ('TNBGSM', 'Tunbridge Wells - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
     ('WTHGSM', 'Worthing - Sentence Management - Probation', true, false, null, 'TIM', current_timestamp, false, true),
     ('CNTBCC', 'Canterbury Crown - Probation', true, false, null, 'TIM', current_timestamp, true, false),
     ('FLKNMC', 'Folkestone Magistrates - Probation', true, false, null, 'TIM', current_timestamp, true, false),
