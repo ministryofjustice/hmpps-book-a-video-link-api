@@ -6,7 +6,6 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
-import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.entity.BookingType
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.isEqualTo
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.isInstanceOf
 import java.util.UUID
@@ -22,7 +21,7 @@ class InboundEventsListenerTest {
 
   @Test
   fun `should delegate booking created domain event to service`() {
-    val event = VideoBookingCreatedEvent(VideoBookingInformation(1, BookingType.PROBATION.name))
+    val event = VideoBookingCreatedEvent(VideoBookingInformation(1))
     val message = message(event)
     val rawMessage = mapper.writeValueAsString(message)
 
@@ -32,7 +31,6 @@ class InboundEventsListenerTest {
       mockitoCheck {
         it isInstanceOf VideoBookingCreatedEvent::class.java
         (it as VideoBookingCreatedEvent).additionalInformation.videoBookingId isEqualTo 1
-        (it as VideoBookingCreatedEvent).additionalInformation.bookingType isEqualTo "PROBATION"
       },
     )
   }

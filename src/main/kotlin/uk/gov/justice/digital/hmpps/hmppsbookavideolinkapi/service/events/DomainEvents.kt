@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.readValue
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.common.toOffsetString
-import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.entity.BookingType
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -32,22 +31,18 @@ class AppointmentCreatedEvent(additionalInformation: AppointmentInformation) : D
 data class AppointmentInformation(val appointmentId: Long) : AdditionalInformation
 
 class VideoBookingCreatedEvent(additionalInformation: VideoBookingInformation) : DomainEvent<VideoBookingInformation>(DomainEventType.VIDEO_BOOKING_CREATED, additionalInformation) {
-  constructor(id: Long, bookingType: BookingType) : this(VideoBookingInformation(id, bookingType.name))
+  constructor(id: Long) : this(VideoBookingInformation(id))
 }
 
 class VideoBookingCancelledEvent(additionalInformation: VideoBookingInformation) : DomainEvent<VideoBookingInformation>(DomainEventType.VIDEO_BOOKING_CANCELLED, additionalInformation) {
-  constructor(id: Long, bookingType: BookingType) : this(VideoBookingInformation(id, bookingType.name))
+  constructor(id: Long) : this(VideoBookingInformation(id))
 }
 
 class VideoBookingAmendedEvent(additionalInformation: VideoBookingInformation) : DomainEvent<VideoBookingInformation>(DomainEventType.VIDEO_BOOKING_AMENDED, additionalInformation) {
-  constructor(id: Long, bookingType: BookingType) : this(VideoBookingInformation(id, bookingType.name))
+  constructor(id: Long) : this(VideoBookingInformation(id))
 }
 
-data class VideoBookingInformation(val videoBookingId: Long, val bookingType: String) : AdditionalInformation {
-  init {
-    require(bookingType in BookingType.entries.map { it.name }) { "Invalid booking type: $bookingType" }
-  }
-}
+data class VideoBookingInformation(val videoBookingId: Long) : AdditionalInformation
 
 class PrisonerReceivedEvent(additionalInformation: ReceivedInformation) : DomainEvent<ReceivedInformation>(DomainEventType.PRISONER_RECEIVED, additionalInformation) {
   fun prisonerNumber() = additionalInformation.nomsNumber

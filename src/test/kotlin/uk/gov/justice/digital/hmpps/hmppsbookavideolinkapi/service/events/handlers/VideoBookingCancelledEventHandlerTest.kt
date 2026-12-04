@@ -9,7 +9,6 @@ import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyNoInteractions
 import org.mockito.kotlin.verifyNoMoreInteractions
 import org.mockito.kotlin.whenever
-import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.entity.BookingType
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.entity.PrisonAppointment
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.BIRMINGHAM
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.birminghamLocation
@@ -51,7 +50,7 @@ class VideoBookingCancelledEventHandlerTest {
   fun `should cancel external appointment on receipt of video booking`() {
     whenever(videoBookingRepository.findById(1)) doReturn Optional.of(booking)
 
-    handler.handle(VideoBookingCancelledEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingCancelledEvent(1))
 
     verify(manageExternalAppointmentsService, times(2)).cancelCurrentAppointment(any<PrisonAppointment>())
     verifyNoMoreInteractions(manageExternalAppointmentsService)
@@ -61,7 +60,7 @@ class VideoBookingCancelledEventHandlerTest {
   fun `should no-op receipt of unknown video booking`() {
     whenever(videoBookingRepository.findById(1)) doReturn Optional.empty()
 
-    handler.handle(VideoBookingCancelledEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingCancelledEvent(1))
 
     verifyNoInteractions(manageExternalAppointmentsService)
   }
