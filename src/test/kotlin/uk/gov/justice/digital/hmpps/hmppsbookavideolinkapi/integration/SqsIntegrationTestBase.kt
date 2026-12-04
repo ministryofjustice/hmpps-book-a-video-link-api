@@ -3,6 +3,8 @@ package uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.integration
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.awaitility.kotlin.await
 import org.awaitility.kotlin.untilAsserted
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.test.context.ActiveProfiles
 import org.springframework.test.context.DynamicPropertyRegistry
@@ -29,7 +31,7 @@ abstract class SqsIntegrationTestBase : IntegrationTestBase() {
       UUID.randomUUID().toString(),
       MessageAttributes(EventType(Type = "String", Value = event.eventType)),
     ),
-  )
+  ).also { log.info("SQS message: $it") }
 
   protected fun waitUntil(fn: () -> Unit) {
     // Default wait is 10 seconds, so dropping down to 5.
@@ -39,6 +41,8 @@ abstract class SqsIntegrationTestBase : IntegrationTestBase() {
   }
 
   companion object {
+    private val log: Logger = LoggerFactory.getLogger(this::class.java)
+
     private val localStackContainer = LocalStackContainer.instance
 
     @JvmStatic

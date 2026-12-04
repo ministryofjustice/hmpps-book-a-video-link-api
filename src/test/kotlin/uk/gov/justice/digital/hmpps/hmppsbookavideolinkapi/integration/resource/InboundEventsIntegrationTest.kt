@@ -512,6 +512,33 @@ class InboundEventsIntegrationTest : SqsIntegrationTestBase() {
     }
   }
 
+  @Deprecated("This test is temporary until this booking type change is in production, it can then be removed.")
+  @Test
+  fun `should handle missing booking type from message for video booking events`() {
+    videoBookingRepository.findAll() hasSize 0
+    prisonSearchApi().stubGetPrisoner("123456", prisonCode = PENTONVILLE, lastPrisonCode = PENTONVILLE)
+
+    val courtBookingRequest = courtBookingRequest(
+      courtCode = DERBY_JUSTICE_CENTRE,
+      prisonerNumber = "123456",
+      prisonCode = PENTONVILLE,
+      location = pentonvilleLocation,
+      date = tomorrow(),
+      startTime = LocalTime.of(9, 30),
+      endTime = LocalTime.of(10, 0),
+    )
+
+    val bookingId = webTestClient.createBooking(courtBookingRequest, COURT_USER)
+
+    videoBookingRepository.findById(bookingId).orElseThrow().statusCode isEqualTo StatusCode.ACTIVE
+
+    assertDoesNotThrow {
+      inboundEventsListener.onMessage(
+        """{"Type":"Notification","Message":"{\"additionalInformation\":{\"videoBookingId\":$bookingId},\"eventType\":\"book-a-video-link.video-booking.created\",\"description\":\"A new video booking has been created in the book a video link service\",\"version\":\"1\",\"occurredAt\":\"2026-12-04T16:29:22.03169Z\"}","MessageId":"7dba4c5c-ce65-4b69-bcc0-38d768eeb55e","MessageAttributes":{"eventType":{"Value":"book-a-video-link.video-booking.created","Type":"String"}}}""".trimIndent(),
+      )
+    }
+  }
+
   private fun <T : VideoBookingEmail> Collection<Notification>.isPresent(email: String, template: KClass<T>, booking: VideoBooking? = null) {
     val match = singleOrNull { it.email == email && it.templateName == template.simpleName && it.videoBooking == booking }
 

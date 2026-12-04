@@ -43,9 +43,10 @@ class VideoBookingAmendedEvent(additionalInformation: VideoBookingInformation) :
   constructor(id: Long, bookingType: BookingType) : this(VideoBookingInformation(id, bookingType.name))
 }
 
-data class VideoBookingInformation(val videoBookingId: Long, val bookingType: String) : AdditionalInformation {
+// Defaulting to UNKNOWN is temporary; when released, there can still be old messages without the booking type in the message. BVLS does not care, it is for a new yet to be released service.
+data class VideoBookingInformation(val videoBookingId: Long, val bookingType: String = "UNKNOWN") : AdditionalInformation {
   init {
-    require(bookingType in BookingType.entries.map { it.name }) { "Invalid booking type: $bookingType" }
+    require(bookingType == "UNKNOWN" || bookingType in BookingType.entries.map { it.name }) { "Invalid booking type: $bookingType" }
   }
 }
 
