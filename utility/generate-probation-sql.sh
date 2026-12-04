@@ -31,14 +31,14 @@ echo ""
 ((lineNo=1))
 
 echo "-- New probation teams"
-echo "insert into probation_team (code, description, enabled, read_only, notes, created_by, created_time)"
+echo "insert into probation_team (code, description, enabled, read_only, notes, created_by, created_time, court_team, sentence_management_team)"
 echo "values "
 
 while IFS=',' read -r description code email; do
   if [[ $lineNo -eq $numberOfTeams ]]; then
-    echo "('$code', '$description', true, false, null, 'TIM', current_timestamp);"
+    echo "('$code', '$description', true, false, null, 'TIM', current_timestamp, true, false);"
   else
-    echo "('$code', '$description', true, false, null, 'TIM', current_timestamp),"
+    echo "('$code', '$description', true, false, null, 'TIM', current_timestamp, true, false),"
   fi
 
   ((lineNo++))
