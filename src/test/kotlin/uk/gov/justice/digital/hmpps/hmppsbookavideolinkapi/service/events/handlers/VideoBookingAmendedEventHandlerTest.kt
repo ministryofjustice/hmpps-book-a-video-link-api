@@ -10,7 +10,6 @@ import org.mockito.kotlin.verifyNoInteractions
 import org.mockito.kotlin.verifyNoMoreInteractions
 import org.mockito.kotlin.whenever
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.entity.BookingHistoryAppointment
-import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.entity.BookingType
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.entity.HistoryType
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.BIRMINGHAM
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.birminghamLocation
@@ -116,7 +115,7 @@ class VideoBookingAmendedEventHandlerTest {
     whenever(videoBookingRepository.findById(anyLong())) doReturn Optional.of(amendedBooking)
     whenever(bookingHistoryService.getByVideoBookingId(anyLong())) doReturn listOf(createHistory, bookingHistory(HistoryType.AMEND, booking = amendedBooking))
 
-    handler.handle(VideoBookingAmendedEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingAmendedEvent(1))
 
     createHistory.appointments()[0].appointmentType isEqualTo "VLB_COURT_PRE"
     amendedBooking.appointments()[0].appointmentType isEqualTo "VLB_COURT_PRE"
@@ -197,7 +196,7 @@ class VideoBookingAmendedEventHandlerTest {
     whenever(videoBookingRepository.findById(anyLong())) doReturn Optional.of(amendedBooking)
     whenever(bookingHistoryService.getByVideoBookingId(anyLong())) doReturn listOf(createHistory, bookingHistory(HistoryType.AMEND, booking = amendedBooking))
 
-    handler.handle(VideoBookingAmendedEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingAmendedEvent(1))
 
     createHistory.appointments()[2].appointmentType isEqualTo "VLB_COURT_POST"
     amendedBooking.appointments()[2].appointmentType isEqualTo "VLB_COURT_POST"
@@ -260,7 +259,7 @@ class VideoBookingAmendedEventHandlerTest {
     whenever(videoBookingRepository.findById(anyLong())) doReturn Optional.of(amendedBooking)
     whenever(bookingHistoryService.getByVideoBookingId(anyLong())) doReturn listOf(createHistory, bookingHistory(HistoryType.AMEND, booking = amendedBooking))
 
-    handler.handle(VideoBookingAmendedEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingAmendedEvent(1))
 
     inOrder(manageExternalAppointmentsService) {
       verify(manageExternalAppointmentsService).amendAppointment(createHistory.appointments()[0], amendedBooking.appointments()[0])
@@ -325,7 +324,7 @@ class VideoBookingAmendedEventHandlerTest {
     whenever(videoBookingRepository.findById(anyLong())) doReturn Optional.of(amendedBooking)
     whenever(bookingHistoryService.getByVideoBookingId(anyLong())) doReturn listOf(createHistory, bookingHistory(HistoryType.AMEND, booking = amendedBooking))
 
-    handler.handle(VideoBookingAmendedEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingAmendedEvent(1))
 
     inOrder(manageExternalAppointmentsService) {
       verify(manageExternalAppointmentsService).amendAppointment(createHistory.appointments()[2], amendedBooking.appointments()[2])
@@ -390,7 +389,7 @@ class VideoBookingAmendedEventHandlerTest {
     whenever(videoBookingRepository.findById(anyLong())) doReturn Optional.of(amendedBooking)
     whenever(bookingHistoryService.getByVideoBookingId(anyLong())) doReturn listOf(createHistory, bookingHistory(HistoryType.AMEND, booking = amendedBooking))
 
-    handler.handle(VideoBookingAmendedEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingAmendedEvent(1))
 
     inOrder(manageExternalAppointmentsService) {
       verify(manageExternalAppointmentsService).amendAppointment(createHistory.appointments()[2], amendedBooking.appointments()[2])
@@ -456,7 +455,7 @@ class VideoBookingAmendedEventHandlerTest {
     whenever(videoBookingRepository.findById(anyLong())) doReturn Optional.of(amendedBooking)
     whenever(bookingHistoryService.getByVideoBookingId(anyLong())) doReturn listOf(createHistory, bookingHistory(HistoryType.AMEND, booking = amendedBooking))
 
-    handler.handle(VideoBookingAmendedEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingAmendedEvent(1))
 
     verifyNoInteractions(manageExternalAppointmentsService)
   }
@@ -493,7 +492,7 @@ class VideoBookingAmendedEventHandlerTest {
     whenever(videoBookingRepository.findById(anyLong())) doReturn Optional.of(amendedBooking)
     whenever(bookingHistoryService.getByVideoBookingId(anyLong())) doReturn listOf(createHistory, bookingHistory(HistoryType.AMEND, booking = amendedBooking))
 
-    handler.handle(VideoBookingAmendedEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingAmendedEvent(1))
 
     verify(manageExternalAppointmentsService).amendAppointment(createHistory.appointments()[0], amendedBooking.appointments()[1])
     verify(manageExternalAppointmentsService).createAppointment(amendedBooking.appointments()[0])
@@ -544,7 +543,7 @@ class VideoBookingAmendedEventHandlerTest {
     whenever(videoBookingRepository.findById(anyLong())) doReturn Optional.of(amendedBooking)
     whenever(bookingHistoryService.getByVideoBookingId(anyLong())) doReturn listOf(createHistory, bookingHistory(HistoryType.AMEND, booking = amendedBooking))
 
-    handler.handle(VideoBookingAmendedEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingAmendedEvent(1))
 
     verify(manageExternalAppointmentsService).amendAppointment(createHistory.appointments()[1], amendedBooking.appointments()[0])
     verify(manageExternalAppointmentsService).cancelPreviousAppointment(createHistory.appointments()[0])
@@ -576,7 +575,7 @@ class VideoBookingAmendedEventHandlerTest {
     whenever(videoBookingRepository.findById(anyLong())) doReturn Optional.of(amendedBooking)
     whenever(bookingHistoryService.getByVideoBookingId(anyLong())) doReturn listOf(history, bookingHistory(HistoryType.AMEND, booking = amendedBooking))
 
-    handler.handle(VideoBookingAmendedEvent(1, BookingType.PROBATION))
+    handler.handle(VideoBookingAmendedEvent(1))
     verifyNoInteractions(manageExternalAppointmentsService)
   }
 }

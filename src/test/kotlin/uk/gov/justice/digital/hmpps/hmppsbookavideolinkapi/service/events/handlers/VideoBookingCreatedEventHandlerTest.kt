@@ -10,7 +10,6 @@ import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyNoInteractions
 import org.mockito.kotlin.verifyNoMoreInteractions
 import org.mockito.kotlin.whenever
-import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.entity.BookingType
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.BIRMINGHAM
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.birminghamLocation
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.courtBooking
@@ -53,7 +52,7 @@ class VideoBookingCreatedEventHandlerTest {
   fun `should publish appointment created event on receipt of video booking`() {
     whenever(videoBookingRepository.findById(1)) doReturn Optional.of(booking)
 
-    handler.handle(VideoBookingCreatedEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingCreatedEvent(1))
 
     verify(outboundEventsService, times(2)).send(eq(DomainEventType.APPOINTMENT_CREATED), any())
     verifyNoMoreInteractions(outboundEventsService)
@@ -63,7 +62,7 @@ class VideoBookingCreatedEventHandlerTest {
   fun `should no-op receipt of unknown video booking`() {
     whenever(videoBookingRepository.findById(1)) doReturn Optional.empty()
 
-    handler.handle(VideoBookingCreatedEvent(1, BookingType.COURT))
+    handler.handle(VideoBookingCreatedEvent(1))
 
     verifyNoInteractions(outboundEventsService)
   }

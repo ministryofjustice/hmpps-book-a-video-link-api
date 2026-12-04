@@ -3,7 +3,6 @@ package uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.service.events
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.verify
-import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.entity.BookingType
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.BIRMINGHAM
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.service.events.handlers.AppointmentCreatedEventHandler
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.service.events.handlers.PrisonerAppointmentsChangedEventHandler
@@ -38,11 +37,11 @@ class InboundEventsServiceTest {
 
   @Test
   fun `should call video booking created handler when for video booking created event`() {
-    val event1 = VideoBookingCreatedEvent(1, BookingType.PROBATION)
+    val event1 = VideoBookingCreatedEvent(1)
     service.process(event1)
     verify(videoBookingCreatedEventHandler).handle(event1)
 
-    val event2 = VideoBookingCreatedEvent(2, BookingType.COURT)
+    val event2 = VideoBookingCreatedEvent(2)
     service.process(event2)
     verify(videoBookingCreatedEventHandler).handle(event2)
   }
@@ -60,22 +59,22 @@ class InboundEventsServiceTest {
 
   @Test
   fun `should call video booking amended handler for a video booking amended event`() {
-    val event1 = VideoBookingAmendedEvent(1, BookingType.PROBATION)
+    val event1 = VideoBookingAmendedEvent(1)
     service.process(event1)
     verify(videoBookingAmendedEventHandler).handle(event1)
 
-    val event2 = VideoBookingAmendedEvent(2, BookingType.COURT)
+    val event2 = VideoBookingAmendedEvent(2)
     service.process(event2)
     verify(videoBookingAmendedEventHandler).handle(event2)
   }
 
   @Test
   fun `should call video booking cancelled handler when for video booking cancelled event`() {
-    val event1 = VideoBookingCancelledEvent(1, BookingType.COURT)
+    val event1 = VideoBookingCancelledEvent(1)
     service.process(event1)
     verify(videoBookingCancelledEventHandler).handle(event1)
 
-    val event2 = VideoBookingCancelledEvent(2, BookingType.PROBATION)
+    val event2 = VideoBookingCancelledEvent(2)
     service.process(event2)
     verify(videoBookingCancelledEventHandler).handle(event2)
   }

@@ -1,38 +1,22 @@
 package uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.service.events
 
-import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import org.mockito.ArgumentMatchers.anyLong
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.argumentCaptor
-import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.verifyNoInteractions
 import org.mockito.kotlin.verifyNoMoreInteractions
-import org.mockito.kotlin.whenever
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.common.toOffsetDateTime
-import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.entity.BookingType
-import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.entity.VideoBooking
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.isCloseTo
 import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.helper.isEqualTo
-import uk.gov.justice.digital.hmpps.hmppsbookavideolinkapi.repository.VideoBookingRepository
 import java.time.LocalDateTime
-import java.util.Optional
 
 class OutboundEventsServiceTest {
 
   private val eventsPublisher: OutboundEventsPublisher = mock()
-  private val repository: VideoBookingRepository = mock()
-  private val service = OutboundEventsService(eventsPublisher, repository)
+  private val service = OutboundEventsService(eventsPublisher)
   private val eventCaptor = argumentCaptor<DomainEvent<*>>()
-
-  @BeforeEach
-  fun before() {
-    val mockBooking = mock<VideoBooking>()
-    whenever { mockBooking.bookingType } doReturn BookingType.COURT
-    whenever { repository.findById(anyLong()) } doReturn Optional.of(mockBooking)
-  }
 
   @Test
   fun `should publish video booking created outbound event`() {
@@ -40,7 +24,7 @@ class OutboundEventsServiceTest {
 
     verify(
       expectedEventType = DomainEventType.VIDEO_BOOKING_CREATED,
-      expectedAdditionalInformation = VideoBookingInformation(1, "COURT"),
+      expectedAdditionalInformation = VideoBookingInformation(1),
       expectedDescription = "A new video booking has been created in the book a video link service",
     )
   }
@@ -62,7 +46,7 @@ class OutboundEventsServiceTest {
 
     verify(
       expectedEventType = DomainEventType.VIDEO_BOOKING_CANCELLED,
-      expectedAdditionalInformation = VideoBookingInformation(1, "COURT"),
+      expectedAdditionalInformation = VideoBookingInformation(1),
       expectedDescription = "A video booking has been cancelled in the book a video link service",
     )
   }

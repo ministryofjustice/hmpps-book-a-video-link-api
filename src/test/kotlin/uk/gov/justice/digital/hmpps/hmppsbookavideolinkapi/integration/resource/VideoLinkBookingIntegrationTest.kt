@@ -220,7 +220,7 @@ class VideoLinkBookingIntegrationTest : SqsIntegrationTestBase() {
 
     with(eventCaptor) {
       firstValue isInstanceOf VideoBookingCreatedEvent::class.java
-      firstValue.additionalInformation isEqualTo VideoBookingInformation(persistedBooking.videoBookingId, "COURT")
+      firstValue.additionalInformation isEqualTo VideoBookingInformation(persistedBooking.videoBookingId)
 
       secondValue isInstanceOf AppointmentCreatedEvent::class.java
       secondValue.additionalInformation isEqualTo AppointmentInformation(persistedAppointment.prisonAppointmentId)
@@ -306,7 +306,7 @@ class VideoLinkBookingIntegrationTest : SqsIntegrationTestBase() {
 
     with(eventCaptor) {
       firstValue isInstanceOf VideoBookingCreatedEvent::class.java
-      firstValue.additionalInformation isEqualTo VideoBookingInformation(persistedBooking.videoBookingId, "COURT")
+      firstValue.additionalInformation isEqualTo VideoBookingInformation(persistedBooking.videoBookingId)
 
       secondValue isInstanceOf AppointmentCreatedEvent::class.java
       secondValue.additionalInformation isEqualTo AppointmentInformation(persistedAppointment.prisonAppointmentId)
